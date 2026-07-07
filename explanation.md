@@ -571,3 +571,90 @@ services:
 
 **Q: How does the Vite proxy work and why do we need it?**
 > **A:** During development, the React app runs on port 5173 and the Express server on port 3001. Browsers enforce a security rule called Same-Origin Policy: a webpage on `localhost:5173` is not allowed to make requests to `localhost:3001` because they have different ports (different origins). This would give us a CORS error. The Vite dev server has a built-in proxy feature — you configure it to say "any request to `/api` should be forwarded to `localhost:3001`". From the browser's perspective, the request goes to `localhost:5173/api/...` (same origin, no CORS issue), and Vite's server silently forwards it to the backend. In production, Nginx plays the same role — a single entry point that routes `/api` requests to the backend container.
+
+---
+
+## ⚡ Quick Start — Running the Project & Adding API Keys
+
+### Step 1 — Run the Frontend
+
+Open a terminal and run:
+
+```powershell
+cd "C:\Users\Devansh Ladha\log-insight-dashboard"
+npm run dev
+```
+
+The React app will be available at **http://localhost:5173**
+
+---
+
+### Step 2 — Run the Backend
+
+Open a **second terminal** and run:
+
+```powershell
+cd "C:\Users\Devansh Ladha\log-insight-dashboard\server"
+npm run dev
+```
+
+The Express API server will be available at **http://localhost:3001**
+
+> Both terminals need to stay open and running at the same time. The frontend and backend are two separate processes.
+
+---
+
+### Step 3 — Test Without an API Key (No Setup Needed)
+
+The app works fully without any API key for everything except AI analysis. To try it:
+
+1. Open **http://localhost:5173** in your browser
+2. Drag and drop any of the sample files from the `public/samples/` folder:
+   - `spring-boot-app.log` — Java/Spring Boot errors with stack traces
+   - `node-microservices.jsonl` — JSON Lines format from a Node.js backend
+   - `nginx-access.log` — Apache/Nginx HTTP access log
+   - `linux-syslog.log` — Linux system log with security events
+3. The dashboard will populate instantly — charts, metrics, and grouped error cards all appear with zero configuration.
+
+---
+
+### Step 4 — Adding an API Key (For AI Analysis)
+
+**Getting a free Gemini API key:**
+1. Go to [aistudio.google.com](https://aistudio.google.com)
+2. Sign in with your Google account
+3. Click **"Get API key"** → **"Create API key"**
+4. Copy the key (starts with `AIza...`)
+
+**Getting an OpenAI API key (paid, has free starter credits):**
+1. Go to [platform.openai.com](https://platform.openai.com)
+2. Sign in → click your profile → **"API keys"**
+3. Click **"Create new secret key"** and copy it immediately (starts with `sk-...`)
+
+**Adding the key to the app:**
+1. Open the app at **http://localhost:5173**
+2. Click the **⚙️ Settings icon** in the top-right corner
+3. Choose your provider (Gemini or OpenAI)
+4. Paste your API key in the input field
+5. Click **Save Settings**
+
+The key is saved to your browser's `localStorage` — it persists across page refreshes and is never sent to any server other than the AI provider directly.
+
+---
+
+### Optional — Backend Proxy Mode (Keeps Key on Server)
+
+If you want the API key stored on the server instead of the browser:
+
+1. Create a file at `server/.env`:
+   ```
+   GEMINI_API_KEY=AIza...your-key-here
+   OPENAI_API_KEY=sk-...your-key-here
+   PORT=3001
+   CLIENT_ORIGIN=http://localhost:5173
+   ```
+2. Restart the backend server (`Ctrl+C` then `npm run dev` again)
+3. In the app Settings panel, toggle **"Use Proxy"** on
+
+Now all AI calls route through the Express server with the key injected server-side — the browser never sees the key.
+
