@@ -1,0 +1,15 @@
+{"timestamp": "2026-07-07T10:00:00Z", "level": "info", "message": "Application started successfully on port 8080"}
+{"timestamp": "2026-07-07T10:05:12Z", "level": "info", "message": "User admin logged in from 192.168.1.100"}
+{"timestamp": "2026-07-07T10:15:30Z", "level": "debug", "message": "Executing background job: cleanup_sessions"}
+{"timestamp": "2026-07-07T10:20:45Z", "level": "warn", "message": "API rate limit approaching for client ID 4059"}
+{"timestamp": "2026-07-07T10:25:00Z", "level": "error", "message": "Failed to connect to Redis cache cluster after 3 attempts"}
+{"timestamp": "2026-07-07T10:30:15Z", "level": "info", "message": "Background job cleanup_sessions completed in 45ms"}
+{"timestamp": "2026-07-07T10:35:50Z", "level": "warn", "message": "High memory usage detected (85%)"}
+{"timestamp": "2026-07-07T10:40:05Z", "level": "error", "message": "Database transaction timeout on table 'users'"}
+{"timestamp": "2026-07-07T10:42:10Z", "level": "error", "message": "Query execution failed: deadlock detected"}
+{"timestamp": "2026-07-07T10:45:00Z", "level": "critical", "message": "Main database cluster is down. Initiating failover..."}
+{"timestamp": "2026-07-07T10:50:30Z", "level": "info", "message": "Failover successful. Connected to read-replica."}
+{"timestamp": "2026-07-07T10:55:00Z", "level": "warn", "message": "Running in degraded mode. Write operations are disabled."}
+{"timestamp": "2026-07-07T11:00:15Z", "level": "critical", "message": "Read-replica CPU utilization at 99%. Incoming requests dropping."}
+{"timestamp": "2026-07-07T11:05:40Z", "level": "error", "message": "Payment gateway API response 503"}
+{"timestamp": "2026-07-07T11:10:00Z", "level": "info", "message": "Scaling up read-replica instances to handle load"}
