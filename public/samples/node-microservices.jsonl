@@ -1,0 +1,20 @@
+{"timestamp":"2024-01-15T08:20:00.123Z","level":"info","service":"api-gateway","msg":"Server started","port":8080,"env":"production"}
+{"timestamp":"2024-01-15T08:20:01.456Z","level":"info","service":"api-gateway","msg":"Connected to database","host":"db.internal","db":"users"}
+{"timestamp":"2024-01-15T08:20:15.789Z","level":"error","service":"auth-service","msg":"Failed to verify token","error":"JsonWebTokenError: invalid signature","userId":"usr_9f2a1b3c","ip":"203.0.113.42","requestId":"req_abc123"}
+{"timestamp":"2024-01-15T08:20:16.001Z","level":"warn","service":"rate-limiter","msg":"Rate limit approaching","clientId":"cli_xyz789","current":85,"limit":100,"window":"60s"}
+{"timestamp":"2024-01-15T08:20:17.234Z","level":"error","service":"auth-service","msg":"Failed to verify token","error":"JsonWebTokenError: invalid signature","userId":"usr_4d5e6f7g","ip":"203.0.113.43","requestId":"req_def456"}
+{"timestamp":"2024-01-15T08:20:18.567Z","level":"info","service":"order-service","msg":"Order placed","orderId":"ord_111222333","userId":"usr_1a2b3c4d","total":129.99,"currency":"USD"}
+{"timestamp":"2024-01-15T08:20:19.890Z","level":"error","service":"payment-processor","msg":"Stripe charge failed","error":"Your card has insufficient funds","stripeCode":"card_declined","orderId":"ord_111222334","userId":"usr_5e6f7g8h","amount":259.98}
+{"timestamp":"2024-01-15T08:20:20.123Z","level":"error","service":"database","msg":"Connection pool exhausted","pool":"primary","active":50,"idle":0,"waiting":12,"maxConnections":50}
+{"timestamp":"2024-01-15T08:20:21.456Z","level":"error","service":"payment-processor","msg":"Stripe charge failed","error":"Your card has insufficient funds","stripeCode":"card_declined","orderId":"ord_111222335","userId":"usr_9i0j1k2l","amount":49.99}
+{"timestamp":"2024-01-15T08:20:22.789Z","level":"warn","service":"cache","msg":"Cache miss rate high","service":"redis","missRate":0.78,"threshold":0.3,"keys":12450}
+{"timestamp":"2024-01-15T08:20:23.012Z","level":"error","service":"email-service","msg":"SMTP send failed","to":"customer@example.com","subject":"Order Confirmation","error":"ECONNREFUSED 10.0.0.5:587","attempt":1}
+{"timestamp":"2024-01-15T08:20:24.345Z","level":"error","service":"database","msg":"Connection pool exhausted","pool":"primary","active":50,"idle":0,"waiting":18,"maxConnections":50}
+{"timestamp":"2024-01-15T08:20:25.678Z","level":"error","service":"auth-service","msg":"Failed to verify token","error":"TokenExpiredError: jwt expired","userId":"usr_3m4n5o6p","ip":"198.51.100.7","requestId":"req_ghi789"}
+{"timestamp":"2024-01-15T08:20:26.901Z","level":"info","service":"search","msg":"Elasticsearch query","index":"products","took":1823,"hits":142,"query":"running shoes"}
+{"timestamp":"2024-01-15T08:20:27.234Z","level":"error","service":"email-service","msg":"SMTP send failed","to":"admin@company.com","subject":"Low Stock Alert","error":"ECONNREFUSED 10.0.0.5:587","attempt":1}
+{"timestamp":"2024-01-15T08:20:28.567Z","level":"error","service":"payment-processor","msg":"Stripe charge failed","error":"Card is expired","stripeCode":"expired_card","orderId":"ord_111222336","userId":"usr_7q8r9s0t","amount":89.99}
+{"timestamp":"2024-01-15T08:20:29.890Z","level":"warn","service":"api-gateway","msg":"Slow response detected","path":"/api/v1/products","duration":3421,"threshold":1000,"method":"GET"}
+{"timestamp":"2024-01-15T08:20:30.123Z","level":"error","service":"database","msg":"Query timeout","query":"SELECT * FROM orders JOIN users ON...","duration":30001,"timeout":30000,"table":"orders"}
+{"timestamp":"2024-01-15T08:20:31.456Z","level":"info","service":"order-service","msg":"Order placed","orderId":"ord_111222337","userId":"usr_1u2v3w4x","total":39.99,"currency":"USD"}
+{"timestamp":"2024-01-15T08:20:32.789Z","level":"error","service":"auth-service","msg":"Brute force attempt detected","ip":"203.0.113.100","attempts":47,"window":"5m","action":"blocked"}
