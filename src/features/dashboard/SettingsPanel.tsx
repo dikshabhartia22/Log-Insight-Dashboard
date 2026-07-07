@@ -42,8 +42,8 @@ export function SettingsPanel() {
               initial={{ opacity: 0, x: 64 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 64 }}
-              className="fixed right-0 top-0 z-50 h-full w-full max-w-sm overflow-y-auto shadow-2xl"
-              style={{ background: '#0f0f1a', borderLeft: '1px solid rgba(255,255,255,0.08)' }}
+              className="fixed right-0 top-0 z-50 flex flex-col w-full max-w-sm shadow-2xl"
+              style={{ background: '#0f0f1a', borderLeft: '1px solid rgba(255,255,255,0.08)', height: '100dvh', overflowY: 'auto' }}
             >
               <div className="p-5">
                 <div className="mb-6 flex items-center justify-between">
